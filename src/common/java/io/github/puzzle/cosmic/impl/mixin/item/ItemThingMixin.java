@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(ItemThing.class)
 public abstract class ItemThingMixin implements IItem {
@@ -26,8 +26,8 @@ public abstract class ItemThingMixin implements IItem {
         cosmicAPI$isModded = m;
     }
 
-    @Inject(method = "loadItemFromJson", at = @At(value = "INVOKE", target = "Lfinalforeach/cosmicreach/items/Item;registerItem(Lfinalforeach/cosmicreach/items/Item;)V", shift = At.Shift.BEFORE), remap = false)
-    private static void cosmicAPI$loadItemFromJson(JsonValue loadJson, CallbackInfo ci, @Local ItemThing thing) {
+    @Inject(method = "loadItemFromJson", at = @At(value = "INVOKE", target = "Lfinalforeach/cosmicreach/items/Item;registerItem(Lfinalforeach/cosmicreach/items/Item;Z)V", shift = At.Shift.BEFORE), remap = false)
+    private static void cosmicAPI$loadItemFromJson(JsonValue loadJson, CallbackInfoReturnable<ItemThing> cir, @Local ItemThing thing) {
         ((IItem) thing).setModded(false);
     }
 }
